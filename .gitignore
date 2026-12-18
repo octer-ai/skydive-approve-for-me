@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+*.lock
+*.pid
+*.dSYM/
+*.new
+/.build/
+/ApproveProbe
+/SkyApprove
+/SkyHello
