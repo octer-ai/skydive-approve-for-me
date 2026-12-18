@@ -10,15 +10,15 @@ import AppKit
         while child.isRunning {
             let s = state.tick(child.processIdentifier)
             if previous != s { print(s); previous = s }
-            if s.hasPrefix("已执行") { clicks += 1 }
-            disabled = disabled || s.contains("不可用")
-            ambiguous = ambiguous || s.contains("多个")
+            if s.hasPrefix("Clicked Approve") { clicks += 1 }
+            disabled = disabled || s.contains("unavailable")
+            ambiguous = ambiguous || s.contains("Multiple")
             Thread.sleep(forTimeInterval:0.15)
         }
         child.waitUntilExit()
         guard child.terminationStatus == 0, clicks == 2, disabled, ambiguous else {
-            print("测试失败",child.terminationStatus,clicks);exit(1)
+            print("Test failed",child.terminationStatus,clicks);exit(1)
         }
-        print("测试通过 · 两次独立出现各点击一次，禁用、重名及近似按钮均未操作")
+        print("Passed. Clicked once per appearance and skipped disabled, duplicate and near matches.")
     }
 }

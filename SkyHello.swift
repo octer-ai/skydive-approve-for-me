@@ -45,7 +45,7 @@ struct Snapshot {
     var input: AXUIElement?
     var sendButtons: [AXUIElement] = []
     var canSubmit = false
-    var state = "等待输入框"
+    var state = "Waiting for input field"
     var ready = false
 }
 
@@ -88,14 +88,14 @@ func snapshot(_ pid: pid_t) -> Snapshot? {
     }
     walk(win,0)
     guard complete, inputs.count == 1 else { return nil }
-    if blocked { result.state = "等待对话框关闭"; return result }
+    if blocked { result.state = "Waiting for dialog to close"; return result }
     result.input = inputs[0]
     result.canSubmit = true
     if let draft = read(inputs[0],"AXValue") as? String, !draft.isEmpty {
-        result.state = "保留已有草稿"
+        result.state = "Preserving existing draft"
     } else if writable(inputs[0]) {
         result.ready = true
-        result.state = "可输入"
+        result.state = "Input ready"
     }
     return result
 }
@@ -167,14 +167,14 @@ func prepareComposer(_ field: AXUIElement, pid:pid_t, expected:String) -> Bool {
 // Retry only the preflight. No retry after AXPress or Return has been invoked.
 func deliverPrompt(_ field: AXUIElement, pid:pid_t, report:(String)->Void) -> Submission {
     guard writable(field), prepareComposer(field,pid:pid,expected:"") else {
-        report("未取得空输入框焦点或输入框变化，未写入"); return .skipped
+        report("Input changed or could not focus an empty field. Skipping insertion."); return .skipped
     }
-    guard insertPrompt(field) else {report("写入未能验证，未提交");return .skipped}
-    report("已写入并回读完整预设文字（\(draftPrompt.count) 字符）")
+    guard insertPrompt(field) else {report("Could not verify insertion. Skipping submission.");return .skipped}
+    report("Inserted and verified the full prompt (\(draftPrompt.count) characters)")
     Thread.sleep(forTimeInterval:0.4)
     for _ in 0..<5 {
         guard read(field,"AXValue") as? String == draftPrompt else {
-            report("文字已变化，停止本次操作"); return .skipped
+            report("Text changed. Skipping submission."); return .skipped
         }
         if prepareComposer(field,pid:pid,expected:draftPrompt) {
             let result = submitInserted(field,pid:pid)
@@ -186,8 +186,8 @@ func deliverPrompt(_ field: AXUIElement, pid:pid_t, report:(String)->Void) -> Su
        read(current,"AXValue") as? String == draftPrompt,
        AXUIElementSetAttributeValue(current,"AXValue" as CFString,"" as CFString) == .success,
        read(current,"AXValue") as? String == "" {
-        report("未提交，已撤回本次写入的原文")
-    } else { report("未提交，输入框不可用或已变化") }
+        report("Submission skipped. Removed the unchanged prompt.")
+    } else { report("Submission skipped. Input field unavailable or changed.") }
     return .skipped
 }
 

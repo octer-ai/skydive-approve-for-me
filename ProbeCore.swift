@@ -38,17 +38,17 @@ func inspect(_ pid: pid_t) -> Report {
     var value: CFTypeRef?
     let code = AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &value)
     guard code == .success, let windows = value as? [AXUIElement] else {
-        result.status = "窗口列表不可读 (AX \(code.rawValue))"
+        result.status = "Cannot read window list (AX \(code.rawValue))"
         return result
     }
-    if windows.isEmpty { result.status = "无可读窗口"; return result }
+    if windows.isEmpty { result.status = "No readable windows"; return result }
     var pending = windows
     var seen = Set<AXUIElement>()
     let start = ProcessInfo.processInfo.systemUptime
     var partial = false
     while let node = pending.popLast() {
         if seen.count >= 12000 || ProcessInfo.processInfo.systemUptime - start > 3 {
-            result.status = "达到扫描上限，结果不完整"
+            result.status = "Scan limit reached. Results may be incomplete."
             break
         }
         guard seen.insert(node).inserted else { continue }
@@ -61,10 +61,10 @@ func inspect(_ pid: pid_t) -> Report {
             if let key = matchingAttribute(node) {
                 var actions: CFArray?
                 let readable = AXUIElementCopyActionNames(node, &actions) == .success
-                let press = readable ? ((actions as? [String] ?? []).contains(kAXPressAction) ? "支持" : "不支持") : "未知"
-                let enabled = (attribute(node, kAXEnabledAttribute) as? Bool).map { $0 ? "是" : "否" } ?? "未知"
+                let press = readable ? ((actions as? [String] ?? []).contains(kAXPressAction) ? "supported" : "unsupported") : "unknown"
+                let enabled = (attribute(node, kAXEnabledAttribute) as? Bool).map { $0 ? "yes" : "no" } ?? "unknown"
                 result.matches.append(node)
-                result.hits.append("AXButton · Approve (\(key)) · AXPress \(press) · 已启用 \(enabled)")
+                result.hits.append("AXButton · Approve (\(key)) · AXPress \(press) · Enabled \(enabled)")
             }
         }
         var children: CFTypeRef?
@@ -75,6 +75,6 @@ func inspect(_ pid: pid_t) -> Report {
             partial = true
         }
     }
-    if partial && result.status.isEmpty { result.status = "部分元素不可读" }
+    if partial && result.status.isEmpty { result.status = "Some elements are unreadable" }
     return result
 }

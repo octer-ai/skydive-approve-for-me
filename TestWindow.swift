@@ -4,7 +4,7 @@ let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 360, height: 140),
                       styleMask: [.titled], backing: .buffered, defer: false)
-window.title = "只读检测测试 · 几秒后自动关闭"
+window.title = "Read-only probe test · Closes automatically"
 let approve = NSButton(title: "Approve", target: nil, action: nil)
 let other = NSButton(title: "Approve All", target: nil, action: nil)
 let stack = NSStackView(views: [NSTextField(labelWithString: "Approve"), approve, other])

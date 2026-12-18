@@ -13,7 +13,7 @@ import AppKit
     var first = OwnedInsertion(field:input,pid:pid)
     for _ in 1...30 {Thread.sleep(forTimeInterval:0.2);first.observe()}
     guard first.unchanged, first.withdrawIfUnchanged(), snapshot(pid)?.ready == true else {exit(4)}
-    print("模拟提交未收到，遗留原文已撤回，下一条可写入")
+    print("Removed the undelivered prompt. The field is ready for the next reply.")
     guard insertPrompt(input) else {exit(5)}
     var second = OwnedInsertion(field:input,pid:pid)
     guard AXUIElementSetAttributeValue(input,"AXValue" as CFString,"手动草稿" as CFString) == .success else {exit(6)}
@@ -21,6 +21,6 @@ import AppKit
     guard !second.withdrawIfUnchanged(),read(input,"AXValue") as? String == "手动草稿" else {exit(7)}
     guard AXUIElementSetAttributeValue(input,"AXValue" as CFString,draftPrompt as CFString) == .success,
           !second.withdrawIfUnchanged(),read(input,"AXValue") as? String == draftPrompt else {exit(8)}
-    print("人工修改过的草稿及重新输入的同文均保留")
+    print("Preserved user edits and manually retyped text.")
  }
 }

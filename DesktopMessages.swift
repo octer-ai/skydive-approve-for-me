@@ -170,7 +170,7 @@ final class LayerOutput: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked 
     }
     func poll(_ pid:pid_t, now:TimeInterval) {
         guard !stopped, !scanning, now-lastScan >= 0.8 else { return }
-        guard CGPreflightScreenCaptureAccess() else { failure = "缺少屏幕录制权限"; return }
+        guard CGPreflightScreenCaptureAccess() else { failure = "Screen Recording permission required"; return }
         scanning = true
         lastScan = now
         Task {
@@ -201,7 +201,7 @@ final class LayerOutput: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked 
                 }
                 initialized = true
                 if online == count { failure = "" }
-            } catch { failure = "悬浮层枚举失败，重试中" }
+            } catch { failure = "Could not list overlays. Retrying." }
         }
     }
     private func detach(_ id: CGWindowID) {
@@ -214,7 +214,7 @@ final class LayerOutput: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked 
         let output = LayerOutput { [weak self] boxes,stamp in
             guard let self, self.active[id]?.generation == token else { return }
             guard let boxes else {
-                self.failure = "悬浮层读取失败，重连中"
+                self.failure = "Could not read overlay. Reconnecting."
                 self.active.removeValue(forKey:id)?.stream.stopCapture(completionHandler:nil)
                 return
             }
@@ -226,7 +226,7 @@ final class LayerOutput: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked 
             for track in self.gate.tracks[id] ?? [] where track.deadline != nil && track.absentSince == nil {
                 if !old.contains(where: { $0.id == track.id }) {
                     let rect = track.box.rect
-                    self.diagnostic?("新标注 #\(track.id) · 图层 \(id) · 中心 (\(Int(rect.midX)), \(Int(rect.midY))) · \(Int(rect.width))×\(Int(rect.height)) · 开始计时")
+                    self.diagnostic?("New label #\(track.id) · Layer \(id) · Center (\(Int(rect.midX)), \(Int(rect.midY))) · \(Int(rect.width))×\(Int(rect.height)) · Timer started")
                 }
             }
         }
@@ -250,10 +250,10 @@ final class LayerOutput: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked 
                     Task { @MainActor in
                         guard let self, self.active[id]?.generation == token else { return }
                         self.active.removeValue(forKey:id)
-                        self.failure = "无法启动悬浮层读取，重试中"
+                        self.failure = "Could not start overlay capture. Retrying."
                     }
                 }
             }
-        } catch { failure = "无法注册窗口观察器" }
+        } catch { failure = "Could not register window observer" }
     }
 }

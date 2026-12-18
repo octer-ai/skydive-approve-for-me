@@ -13,7 +13,7 @@ import AppKit
         app.setActivationPolicy(.accessory)
         let receiver = TestReceiver()
         let win = NSWindow(contentRect:NSRect(x:60,y:80,width:360,height:180),styleMask:[.titled],backing:.buffered,defer:false)
-        win.title = "自动点击模拟测试 · 无实际审批"
+        win.title = "Auto-approval test · Simulated buttons only"
         let good = NSButton(title:"Approve",target:receiver,action:#selector(TestReceiver.approve(_:)))
         good.tag = 1
         good.isEnabled = false

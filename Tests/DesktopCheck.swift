@@ -24,7 +24,7 @@ import ScreenCaptureKit
     g.remove(1)
     g.update(1,[b],at:11,baseline:false)
     precondition(g.pending == 1)
-    print("不同位置分别计时，旧标注和同框更新不重复触发")
+    print("Independent timers passed. Existing labels and text updates did not trigger duplicate replies.")
     let process = Process()
     process.executableURL = URL(fileURLWithPath:CommandLine.arguments[1])
     try process.run()
@@ -46,24 +46,24 @@ import ScreenCaptureKit
                 watcher.attach(panel,baseline:true)
             }
         }
-        let line = "已连接 \(watcher.online) · 可见 \(watcher.gate.visible) · 待发送 \(watcher.gate.pending) · \(watcher.failure)"
+        let line = "Connected \(watcher.online) · Visible \(watcher.gate.visible) · Pending \(watcher.gate.pending) · \(watcher.failure)"
         if line != previous {print(String(format:"%.2f",now-start),line); fflush(stdout);previous=line}
         if watcher.gate.visible>0 { shown = true }
         if shown && watcher.gate.visible==0 && watcher.gate.pending==1 { gone = true }
         if let id = watcher.gate.due(at:now) {
-            print("模拟触发",now-start)
+            print("Simulated trigger",now-start)
             precondition(now-start >= 7 && gone)
             watcher.finish(id)
             let pid = receiver.processIdentifier
             guard let snap = snapshot(pid), snap.ready, let field = snap.input,
-                  deliverPrompt(field,pid:pid,report:{print($0)}) == .pressed else { print("模拟接收端失败");exit(1) }
+                  deliverPrompt(field,pid:pid,report:{print($0)}) == .pressed else { print("Simulated receiver failed");exit(1) }
             try await Task.sleep(for:.milliseconds(230))
             guard receiver.isRunning, read(field,"AXValue") as? String == "" else { exit(1) }
-            print("模拟输入框已收到并清空预设原文")
+            print("Simulated receiver accepted and cleared the prompt")
             attempts += 1
         }
     }
-    guard attempts == 1 && shown && gone else {print("测试失败");exit(1)}
-    print("独立文字框识别、消失后计时、仅触发一次通过")
+    guard attempts == 1 && shown && gone else {print("Test failed");exit(1)}
+    print("Passed. Detected the label and triggered once after it disappeared.")
  }
 }

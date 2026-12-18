@@ -7,7 +7,7 @@ root="$tmp/Test Checkout"
 mkdir -p "$root/scripts" "$tmp/bin"
 cp Makefile "$root/"
 cp scripts/control.zsh "$root/scripts/"
-cp 启动*.command "$root/"
+cp start-*.command "$root/"
 cd "$root"
 trap './scripts/control.zsh stop >/dev/null 2>&1 || true; cd /; /usr/bin/find "$tmp" -depth -delete' EXIT
 cat > "$tmp/Idle.swift" <<'SWIFT'

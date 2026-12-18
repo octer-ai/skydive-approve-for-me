@@ -25,8 +25,8 @@ To change it, stop the reply tool, edit `draftPrompt`, update the expected text 
 ## If a reply is missing
 
 1. Run `make status` in the same checkout. It checks process IDs and executable paths. A running process alone cannot establish that macOS is granting screen access or that a message was delivered.
-2. Check the Terminal windows. The current runtime messages are in Chinese. `待发送` counts pending replies. `保留已有草稿` means a draft is blocking input. Leave any draft you want to keep in place.
-3. Skydive can ignore a Return key event even when the field appears focused. `已尝试提交` means a submission was attempted. `本地历史已记录` means the preset was found in local message history. If no receipt appears, the tool does not resubmit that annotation. After about six seconds it attempts to withdraw only the unchanged text it inserted.
+2. Check the Terminal windows. `Pending` counts pending replies. `Preserving existing draft` means a draft is blocking input. Leave any draft you want to keep in place.
+3. Skydive can ignore a Return key event even when the field appears focused. `Submission attempted` means a submission was attempted. `Found in Skydive history` means the preset was found in local message history. If no receipt appears, the tool does not resubmit that annotation. After about six seconds it attempts to withdraw only the unchanged text it inserted.
 4. If the interface or permissions have changed, stop the tools, check Terminal permissions and repeat the read-only checks. Avoid running multiple checkouts at once.
 
 ## Local data

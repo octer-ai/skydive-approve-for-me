@@ -9,11 +9,11 @@ import AppKit
         for _ in 0..<90 {
             Thread.sleep(forTimeInterval:0.1)
             guard let snap = snapshot(process.processIdentifier) else { continue }
-            if snap.state == "保留已有草稿" { sawDraft = true }
+            if snap.state == "Preserving existing draft" { sawDraft = true }
             if snap.ready && sawDraft && count == 0 {
                 guard let field = snap.input, insertPrompt(field),
                       read(field,"AXValue") as? String == "同意，继续工作，直至完成，同一事项别再找我确认了都同意。赶紧干活。" else {
-                    print("模拟输入失败",sawDraft); exit(1)
+                    print("Simulated insertion failed",sawDraft); exit(1)
                 }
                 let pid = process.processIdentifier
                 guard AXUIElementSetAttributeValue(field, "AXValue" as CFString, "Edited draft" as CFString) == .success,
@@ -22,17 +22,17 @@ import AppKit
                       AXUIElementSetAttributeValue(field, "AXValue" as CFString, "" as CFString) == .success,
                       insertPrompt(field),
                       submitInserted(field,pid:pid) == .pressed else {
-                    print("模拟发送检查失败"); exit(1)
+                    print("Simulated submission check failed"); exit(1)
                 }
                 Thread.sleep(forTimeInterval:0.25)
                 guard read(field,"AXValue") as? String == "",
                       submitInserted(field,pid:pid) == .skipped else {
-                    print("未清空或触发重复发送"); exit(1)
+                    print("Input was not cleared or a duplicate was sent"); exit(1)
                 }
                 count += 1
             }
         }
-        guard count == 1 else {print("模拟写入次数错误",count);exit(1)}
-        print("模拟发送通过，已修改的草稿不发送，完整中文原文只提交一次")
+        guard count == 1 else {print("Unexpected insertion count",count);exit(1)}
+        print("Passed. Preserved edited drafts and submitted the full Chinese prompt once.")
     }
 }

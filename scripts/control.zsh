@@ -42,8 +42,8 @@ case "$action" in
         for worker in "${workers[@]}"; do
             if worker_pid "$worker" >/dev/null; then continue; fi
             case "$worker" in
-                SkyApprove) open -a Terminal "$PWD/启动自动点击.command" ;;
-                SkyHello) open -a Terminal "$PWD/启动悬浮检测.command" ;;
+                SkyApprove) open -a Terminal "$PWD/start-approve.command" ;;
+                SkyHello) open -a Terminal "$PWD/start-reply.command" ;;
             esac
         done
         for i in {1..40}; do

@@ -36,31 +36,31 @@ struct ApproveAction {
         guard report.status.isEmpty else {
             candidate = nil
             missing = 0
-            return "未操作 · " + report.status
+            return "Skipped · " + report.status
         }
         guard !report.matches.isEmpty else {
             candidate = nil
             missing += 1
             if missing >= 2 { pressed = false }
-            return "等待 Approve · 当前 \(report.buttons) 个按钮"
+            return "Waiting for Approve · Buttons scanned \(report.buttons)"
         }
         missing = 0
-        guard !pressed else { return "本次已处理，等待按钮消失" }
+        guard !pressed else { return "Already handled. Waiting for the button to disappear." }
         guard report.matches.count == 1, let button = report.matches.first else {
             candidate = nil
-            return "有多个 Approve，未点击"
+            return "Multiple Approve buttons found. Skipping."
         }
         guard exactApprove(button,pid:pid) else {
             candidate = nil
-            return "按钮不可用或名称有歧义，未点击"
+            return "Button unavailable or label ambiguous. Skipping."
         }
         guard let previous = candidate, CFEqual(previous,button) else {
             candidate = button
-            return "检测到唯一的 Approve，等待复核"
+            return "Found one Approve button. Checking again."
         }
         candidate = nil
         pressed = true
         let code = AXUIElementPerformAction(button,kAXPressAction as CFString)
-        return code == .success ? "已执行 Approve 点击" : "点击结果不确定 (AX \(code.rawValue))，本次不重试"
+        return code == .success ? "Clicked Approve" : "Click unconfirmed (AX \(code.rawValue)). Skipping retries."
     }
 }
