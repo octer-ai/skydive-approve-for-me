@@ -2,13 +2,13 @@
 
 **English** · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Español](docs/README.es.md)
 
-Two independent macOS tools for Skydive, written in Swift.
+Skydive Approve for Me automates two actions in Skydive on macOS. You can run either one or both.
 
-- **Auto-approve** clicks a single enabled `Approve` button after two matching scans. It skips `Approve All` and ambiguous matches.
-- **Auto-reply** detects new text annotations anywhere on Skydive’s overlay. After five seconds without a text change, it attempts one preset reply to Skydive, even if the annotation has disappeared. It waits for an empty input field.
+1. **Click `Approve` automatically.** If two consecutive scans find just one enabled `Approve` button in Skydive and it’s the same button both times, the tool clicks it once. It skips `Approve All`.
+2. **Reply to new floating labels automatically.** When a new Skydive label appears anywhere on screen, the tool waits for five seconds of unchanged text. It then types a Chinese consent prompt (“I agree. Keep working until you’re done…”) into Skydive and tries to send it once. If the label disappears, the timer keeps running. If you have a draft, the tool waits for an empty input box.
 
 > [!WARNING]
-> Neither tool evaluates the request. The [default Chinese reply](SkyHello.swift) gives blanket consent to continue. Text recognition can make mistakes. Use only where unattended approval is appropriate.
+> Neither tool evaluates the request. The [default Chinese reply](docs/usage.md#what-triggers-an-action) gives blanket consent to continue. Text recognition can make mistakes. Use only where unattended approval is appropriate.
 
 ## Install with Codex
 

@@ -2,13 +2,13 @@
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español**
 
-Dos herramientas independientes para Skydive en macOS, escritas en Swift.
+Automatiza dos acciones de Skydive en macOS. Puedes activar una o ambas.
 
-- **Aprobación automática** — Hace un clic si detecta el mismo botón `Approve` habilitado en dos comprobaciones consecutivas. Omite `Approve All` y los casos con varios candidatos.
-- **Respuesta automática** — Detecta nuevas anotaciones de texto en cualquier parte de la capa de Skydive. Tras cinco segundos sin cambios en el texto, intenta enviar una sola respuesta, aunque la anotación ya haya desaparecido. Si hay un borrador, espera a que el campo esté vacío.
+1. **Hacer clic automáticamente en `Approve`.** Si dos comprobaciones consecutivas detectan un único botón `Approve` habilitado en Skydive y es el mismo, la herramienta hace clic una vez. Omite `Approve All` y los casos ambiguos.
+2. **Escribir y enviar un mensaje de consentimiento cuando aparece una etiqueta flotante nueva.** Cuando Skydive muestra una etiqueta en cualquier parte de la pantalla, la herramienta espera cinco segundos desde el último cambio de texto. Luego escribe en Skydive un mensaje en chino que, en resumen, dice «Estoy de acuerdo. Sigue trabajando hasta terminar» e intenta enviarlo una sola vez. El temporizador sigue activo aunque desaparezca la etiqueta. Si hay un borrador, espera a que el campo esté vacío.
 
 > [!WARNING]
-> Las herramientas no evalúan la solicitud. La [respuesta predeterminada en chino](../SkyHello.swift) da un consentimiento general para continuar. El reconocimiento de texto puede fallar. Úsalas solo cuando sea seguro aprobar sin supervisión.
+> Las herramientas no evalúan la solicitud. La [respuesta predeterminada en chino](usage.md#what-triggers-an-action) da un consentimiento general para continuar. El reconocimiento de texto puede fallar. Úsalas solo cuando sea seguro aprobar sin supervisión.
 
 ## Instalar con Codex
 
