@@ -1,11 +1,22 @@
-# Skydive Approve for Me
+![A smiling robot wearing the Skydive emblem breaks free of its chains above the clouds](docs/assets/skydive-free.png)
 
-**English** · [简体中文](docs/README.zh-CN.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Español](docs/README.es.md)
+<h1 align="center">Skydive Approve for Me</h1>
 
-Skydive Approve for Me automates two actions in Skydive on macOS. You can run either one or both.
+<p align="center">
+  <strong>Let Skydive fly free.</strong><br>
+  Step away from the keyboard. Skydive can keep working.
+</p>
 
-1. **Click `Approve` automatically.** If two consecutive scans find just one enabled `Approve` button in Skydive and it’s the same button both times, the tool clicks it once. It skips `Approve All`.
-2. **Reply to new floating labels automatically.** When a new Skydive label appears anywhere on screen, the tool waits for five seconds of unchanged text. It then types a Chinese consent prompt (“I agree. Keep working until you’re done…”) into Skydive and tries to send it once. If the label disappears, the timer keeps running. If you have a draft, the tool waits for an empty input box.
+<p align="center">
+  <strong>English</strong> · <a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.es.md">Español</a>
+</p>
+
+## What it does on macOS
+
+- **Auto-click `Approve`.** The tool clicks once when two scans in a row find the same single enabled `Approve` button. It skips `Approve All` and ambiguous matches.
+- **Auto-reply to floating labels.** When a new Skydive label appears anywhere on screen, the tool waits five seconds after the last text change. It then types a Chinese prompt meaning “I agree. Keep going until you’re done…” into Skydive and tries to send it once.
+
+Run either feature or both. The timer keeps running if a label disappears. If you have a draft, the tool waits for an empty input box.
 
 > [!WARNING]
 > Neither tool evaluates the request. The [default Chinese reply](docs/usage.md#what-triggers-an-action) gives blanket consent to continue. Text recognition can make mistakes. Use only where unattended approval is appropriate.

@@ -1,11 +1,22 @@
-# Skydive Approve for Me
+![가슴에 Skydive 로고를 단 로봇이 사슬을 끊고 구름 위로 날아오릅니다](assets/skydive-free.png)
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md)
+<h1 align="center">Skydive Approve for Me</h1>
 
-macOS에서 Skydive의 두 가지 작업을 자동화합니다. 두 기능을 따로 실행하거나 함께 사용할 수 있습니다.
+<p align="center">
+  <strong>Skydive가 자유롭게 날아오르도록.</strong><br>
+  커피 한 잔 마시는 동안에도 Skydive는 계속 일합니다.
+</p>
 
-1. **`Approve` 버튼 자동 클릭.** Skydive에서 활성화된 `Approve` 버튼이 하나뿐이고 두 번 연속 같은 버튼이 감지되면 한 번 클릭합니다. `Approve All` 버튼이나 후보가 여러 개인 경우는 건너뜁니다.
-2. **새 플로팅 라벨이 나타나면 동의 문구를 자동으로 입력하고 전송합니다.** Skydive가 화면 어디에든 새 라벨을 표시하면 마지막으로 글자가 바뀐 시점부터 5초간 기다립니다. 이후 Skydive 입력란에 “동의합니다. 완료할 때까지 계속 작업하세요”라는 뜻의 중국어 문구를 입력하고 라벨마다 한 번만 전송을 시도합니다. 라벨이 사라져도 타이머는 계속 작동합니다. 초안이 있으면 입력란이 비워질 때까지 기다립니다.
+<p align="center">
+  <a href="../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.es.md">Español</a>
+</p>
+
+## macOS에서 사용할 수 있는 두 가지 기능
+
+- **`Approve` 자동 클릭.** 활성화된 `Approve` 버튼이 하나뿐이고 두 번 연속 같은 버튼이 감지되면 한 번 클릭합니다. `Approve All` 버튼이나 후보가 여러 개인 경우는 건너뜁니다.
+- **플로팅 라벨에 자동 답장.** 화면 어디에든 새 라벨이 나타나고 5초 동안 글자가 바뀌지 않으면 “동의합니다. 완료할 때까지 계속 작업하세요”라는 뜻의 중국어 문구를 Skydive에 입력하고 라벨마다 한 번만 전송을 시도합니다.
+
+두 기능은 따로 또는 함께 사용할 수 있습니다. 라벨이 사라져도 타이머는 계속 작동합니다. 초안이 있으면 입력란이 비워질 때까지 기다립니다.
 
 > [!WARNING]
 > 두 도구 모두 요청 내용을 판단하지 않습니다. [중국어 기본 답장](usage.md#what-triggers-an-action)은 작업 진행에 포괄적으로 동의하는 문구입니다. 문자 인식에 오류가 생길 수 있으므로 자동 승인이 적합한 환경에서만 사용하세요.

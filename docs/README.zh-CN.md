@@ -1,11 +1,22 @@
-# Skydive Approve for Me
+![胸前带有 Skydive 标志的机器人挣脱锁链，飞向云端](assets/skydive-free.png)
 
-[English](../README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
+<h1 align="center">Skydive Approve for Me</h1>
 
-在 macOS 上为 Skydive 自动执行两项操作，可单独开启，也可以一起使用。
+<p align="center">
+  <strong>让 Skydive 放飞自我。</strong><br>
+  你去喝杯咖啡，Skydive 接着干活。
+</p>
 
-1. **自动点击 `Approve` 按钮。** 连续两次检测到 Skydive 中只有一个可用的 `Approve` 按钮时，程序会点击一次。遇到 `Approve All` 或多个同名按钮会跳过。
-2. **出现新悬浮标签时，自动输入并发送“同意”类提示词。** Skydive 在屏幕任意位置显示新标签后，程序会等文字停止变化 5 秒，再在 Skydive 输入框中填入以“同意，继续工作，直至完成”开头的预设提示词。每个新标签只尝试发送一次。标签提前消失仍会计时，输入框有草稿时会等到清空。
+<p align="center">
+  <a href="../README.md">English</a> · <strong>简体中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a>
+</p>
+
+## 在 macOS 上，它能帮你做两件事
+
+- **自动点击 `Approve`。** 连续两次检测到同一个可用的 `Approve` 按钮，就点击一次。遇到 `Approve All` 或多个同名按钮会跳过。
+- **自动回复悬浮标签。** Skydive 在屏幕任意位置弹出新标签，文字停止变化 5 秒后，程序会在输入框填入“同意，继续工作，直至完成……”这段预设提示词，每个新标签只尝试发送一次。
+
+两项功能可以单独开启，也可以一起用。标签提前消失仍会计时，输入框有草稿时会等到清空。
 
 > [!WARNING]
 > 程序不会判断请求内容，文字识别也可能出错。[默认回复](usage.md#what-triggers-an-action)表示同意继续执行相关操作。请只在适合无人值守授权的环境中使用。

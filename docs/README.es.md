@@ -1,11 +1,22 @@
-# Skydive Approve for Me
+![Un robot con el emblema de Skydive rompe sus cadenas y vuela sobre las nubes](assets/skydive-free.png)
 
-[English](../README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español**
+<h1 align="center">Skydive Approve for Me</h1>
 
-Automatiza dos acciones de Skydive en macOS. Puedes activar una o ambas.
+<p align="center">
+  <strong>Deja que Skydive vuele libre.</strong><br>
+  Tómate un café mientras Skydive sigue trabajando.
+</p>
 
-1. **Hacer clic automáticamente en `Approve`.** Si dos comprobaciones consecutivas detectan un único botón `Approve` habilitado en Skydive y es el mismo, la herramienta hace clic una vez. Omite `Approve All` y los casos ambiguos.
-2. **Escribir y enviar un mensaje de consentimiento cuando aparece una etiqueta flotante nueva.** Cuando Skydive muestra una etiqueta en cualquier parte de la pantalla, la herramienta espera cinco segundos desde el último cambio de texto. Luego escribe en Skydive un mensaje en chino que, en resumen, dice «Estoy de acuerdo. Sigue trabajando hasta terminar» e intenta enviarlo una sola vez. El temporizador sigue activo aunque desaparezca la etiqueta. Si hay un borrador, espera a que el campo esté vacío.
+<p align="center">
+  <a href="../README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong>
+</p>
+
+## Qué hace en macOS
+
+- **Hace clic en `Approve`.** Si dos comprobaciones seguidas detectan el mismo botón `Approve` como único candidato habilitado, hace clic una vez. Omite `Approve All` y los casos ambiguos.
+- **Responde a las etiquetas flotantes.** Cuando aparece una etiqueta nueva en cualquier parte de la pantalla, espera cinco segundos desde el último cambio de texto. Luego escribe en Skydive un mensaje en chino que significa «Estoy de acuerdo. Sigue trabajando hasta terminar…» e intenta enviarlo una sola vez.
+
+Puedes activar una función o ambas. El temporizador sigue activo aunque la etiqueta desaparezca. Si hay un borrador, la herramienta espera a que el campo esté vacío.
 
 > [!WARNING]
 > Las herramientas no evalúan la solicitud. La [respuesta predeterminada en chino](usage.md#what-triggers-an-action) da un consentimiento general para continuar. El reconocimiento de texto puede fallar. Úsalas solo cuando sea seguro aprobar sin supervisión.
